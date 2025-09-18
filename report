@@ -1,0 +1,128 @@
+Diagram Editor project
+
+Report:
+Day 01 Tim & Erica
+We discuss what kind of game we want to make. We have different ideas.
+Tim wants to make a math game, showing the math problems in the rectangle, and I want to make a flow chart.
+Finally we decided to do the math game, it's more interesting.
+We made the structure together, using the interface and implements. And we did some methods to generate problems and check answers.
+Tim also draw the lily pads and the frog. I finished the function of writing record in the GameRecord.txt, and add a challenge mode.
+Create a Problem Interface, 4 Implements(Addition, Subtraction, Multiplication, Division) - Tim & Erica
+- Interface(Problem):
+  ArrayList to save all the problems;
+  Draw all problems method;
+  Boolean method to checkAnswer;
+  Get Answer method;
+- Implements(Addition, Subtraction, Multiplication, Division):
+  two numbers and a answer to generate the problems;
+  all the methods mentioned above in Interface;
+Create 2 Class: - Tim
+- LilyPad class: 
+  An ArrayList to hold all lily pads objects, a method to drawLilyPads;
+- Game class: 
+  An ArrayList to hold all game records, playerName and the time they used;
+Make a Report function to record and show all game records: 
+- Write all the record into GameRecord.txt - Erica
+  Structure the record we want: Index	Name	time spent	Win/Fail
+  Generate a new file named "GameRecord"
+  Modify the method endGame()to write the variables into the file;
+- List all the record when click the button "Report the record";
+Challenge: - Erica
+- Find the minimum time which is the fastest one to complete the problem;
+  Create a mew method called getBestRecords
+  Loop the "GameRecord" file, find the minimum number of time spent;
+  Use this minimum number as the totalTime of the timeBar;
+- Show a time bar on the screen. 
+- Check two states, finished correctly && finished in time. Either of them fail will fail the game.
+
+Day 02 Erica
+We separate today. Tim want to make the animation. I want to put the crown on frog's head.
+- Changed the way to answer questions form type in the keyboards to click the button on the screen.
+  Create three buttons, generate three different answers(one correct, two wrong), let the answers' place showed randomly;
+  Create UI handleMouse method, loop the buttons x positions, and check mouse clicking place.
+  Create handleChoice method to check the click place is true of false;
+- Highlight the current problem on lily pads. 
+  Create a variable called currentQuestionIndex, to loop over the problems ArralList. This will 
+  show which is the current question. But the LilyPads class can't call the main class, so I also create a static one currentQuestionIndexStatic
+  Call this static variable in the LilyPads class to highlight the current question's lily pad.
+- Give the feedback when they click the buttons. If click the right answer, show a tick on the button.
+  If click a wrong, show the cross on the clicked button, meanwhile show the right answer with the tick.
+  Create three new variables, int lastClickedIndex, correctIndexToShowTick, wrongIndexToShowCross; 
+  If lastClickedIndex is correct, correctIndexToShowTick equals to lastClickedIndex, in the drawAnswerButtons method we can draw a tick. 
+  If click a wrong answer loop three choice find right index number, and wrongIndexToShowCross equals lastClickedIndex; 
+  Draw a tick on the right answer buttons, and draw a cross on the wrong answer button.
+- Modify the Challenge mode, make it as same as the general mode to use mouse; 
+  Call the handleChoice and hanldMouse methods, add a variable to check if it is challenge mode
+
+Day 03 Erica
+Successfully to put the crown on frog's head. 
+- Call a boolean method to check win or fail. If win, draw the crown;
+- Create a doMouse method, to let the user drag the crown;
+  if action equals to pressed, check whether the mouse click on the crown
+  if action equals to dragged, draw the crown and not draw the path when the mouse move
+  if action equals to released, check the area the crow placed, 
+  	if it placed on the area of the frog's head, 
+  	draw the String "Congratulations", and draw and image "Frog with crown"
+  	if it placed too far from the frog's head,
+  	println:"Closer to the frog"
+- Call these methods when the user win the game;
+Debug the project: 
+1. The mouse didn't work after the first game:
+- Try to close the mouse function, but it didn't work;
+- Find the reason is that the dragCrown method didn't end the game, so the game still running, once I put the endgame
+method, the bug fixed.
+2. The lily pad still highlight, where the first game end:
+- I assume it is because I didn't initialize the Index in every game, I add the Index equals to -1, 
+3. The challenge mode's time bar never close when the game over:
+- Assume it is because the gameRunning boolean in while loop didn't work, so I add this boolean in startChallenge methods.
+  It's not work, and the time bar disappear after the first question; So I test it in other buttons, and the problem still occur,
+  and I find it is The execution sequence is incorrect, the execution of startTime is later then the startChallenge time, 
+  so it will appear once, and gone disappear; So I put the startTime early then the startChallenge time. It works.
+
+Day 04 Erica
+Draw a rainbow on the bottom of the crown, and add a string to hint the user drag the crown;
+Draw some clouds and call it in the drawCurrentState method.
+
+
+Design:
+Main Goal:
+Put the crown on frog's head.(The crown will only show once the user win the game.)
+The game has two different mode: General & Challenge 
+General mode: Click the "Start Game" will run the general mode, only to finish math problems correctly.
+Challenge mode: Click the "Challenge", the user should finish the game within certain time, the time is the fastest times in the record;
+
+Function:
+1. Start Game
+Brief: Click the button to the answer math problems, the game will stop once the user finish all problems, or the
+	   user click a wrong answer;
+Code:
+- Create a Problem Interface, 4 Implements(Addition, Subtraction, Multiplication, Division)
+- Class
+LilyPad class: an ArrayList to hold all lily pads objects, and a method to drawLilyPads;
+Game Class:
+
+- Methods:
+1. Generate LilyPads 
+2. Generate Problem randomly using switch the implements
+3. put problem on the lily pad loop is to put problems on all lily pads;
+	  
+Add icon to show whether click the right button.
+Create genarateProblem method, use random number
+Load a frog png / Draw a frog
+Create a LilyPads class, and draw LilyPads objects;
+
+2. Record:
+Brief: Every time the user start game, the system will record the game detail(the index of play times,  playerName, time Spent, win of fail)
+Code:
+- Write all the record into GameRecord.txt
+- List all the record when click the button "Report the record";
+- Find the min time which is the fastest one to complete the problem;
+	
+3. Challenge
+Brief: Find the min time who win the game in the record, and see whether the user can finish all problems correctly within this time;
+Code:
+- Scan the GameRecord.txt file
+- Find the min time && win
+- Using the min time
+- Call genarateProblem method;
+- Check whether the user finish the game;
